@@ -21,6 +21,10 @@ from database.chat_service import (
 if "vector_db" not in st.session_state:
     st.session_state.vector_db = None
 
+# Counter used to reset the text area by changing its key
+if "query_counter" not in st.session_state:
+    st.session_state["query_counter"] = 0
+
 # Sidebar option to clear chat history
 with st.sidebar:
     if st.button("Clear Chat History", use_container_width=True):
@@ -67,11 +71,14 @@ with conversation_box:
 
 # Query input section placed outside of the conversation box
 st.markdown("### Ask a Question")
+
+# Changing the key forces Streamlit to render a fresh empty widget
 user_query = st.text_area(
     "Ask a Legal Question",
     height=100,
     placeholder="Ask anything about uploaded documents...",
     label_visibility="collapsed",
+    key=f"user_query_{st.session_state['query_counter']}",
 )
 
 if st.button("Ask AI Lawyer", type="primary"):
@@ -91,4 +98,6 @@ if st.button("Ask AI Lawyer", type="primary"):
             documents=response.get("documents", []),
         )
 
+        # Increment counter → new key → fresh empty text area on next run
+        st.session_state["query_counter"] += 1
         st.rerun()
