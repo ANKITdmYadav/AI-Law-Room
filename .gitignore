@@ -1,0 +1,33 @@
+# Environment secrets
+.env
+.streamlit/secrets.toml
+secrets.toml
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+
+# Any accidental local vector store dumps
+*.sqlite3
+*.faiss
+chroma_db/
+faiss_index/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+
+overview.txt
+.overview.txt
+
+deepeval_rag
+.deepeval_rag
+
+.deepeval
+deepeval
